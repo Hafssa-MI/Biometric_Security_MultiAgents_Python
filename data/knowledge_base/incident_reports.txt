@@ -1,0 +1,319 @@
+BIOMETRICGUARD — SYNTHETIC INCIDENT REPORTS
+============================================
+Historical incident records for RAG knowledge base context.
+These reports represent past detected attacks and their outcomes.
+
+============================================
+INCIDENT REPORT #001
+============================================
+Date: 2024-01-15 03:42:17 UTC
+Incident ID: INC-2024-001
+Severity: CRITICAL
+Status: RESOLVED
+
+User ID: user_4821
+Modality: Face Recognition
+Device ID: device_unknown_99x
+Location: Lagos, Nigeria
+Similarity Score: 0.98 (attempt 1)
+
+Summary:
+A confirmed deepfake injection attack was detected against user account user_4821.
+The user had an established authentication history exclusively from Paris, France
+using device_f2291. At 03:42 UTC, an authentication attempt was recorded from an
+unknown device in Lagos, Nigeria with a perfect similarity score of 0.98 on the
+first attempt. The user had no prior activity from this location or device.
+
+Anomaly Signals Detected:
+- Perfect score on first attempt from unknown device
+- Unknown geographic location (6,000km from user's normal location)
+- Unusual authentication time (user typically authenticates between 08:00-18:00)
+- No prior device-location combination in user history
+
+Agent Analysis:
+The Anomaly Detection Agent flagged this as HIGH confidence DEEPFAKE_INJECTION.
+The RAG Agent retrieved ISO 30107-3 documentation confirming that perfect scores
+from unknown devices with no liveness variation are a primary deepfake indicator.
+The Decision Agent assigned risk score 9.5/10 and recommended BLOCK_IMMEDIATELY.
+
+Human Review:
+Required: YES
+Operator: Admin_Karim
+Decision: Confirmed block. User notified. Forensic investigation initiated.
+Outcome: Attack confirmed. User template had been exfiltrated via phishing 3 days prior.
+
+Lessons Learned:
+- Implement geographic impossibility checks as a first-pass filter
+- Cross-reference authentication events with user-reported suspicious activity
+- Deepfake attacks often follow template exfiltration events within 72 hours
+
+============================================
+INCIDENT REPORT #002
+============================================
+Date: 2024-02-03 14:22:05 UTC
+Incident ID: INC-2024-002
+Severity: HIGH
+Status: RESOLVED
+
+User ID: user_1137
+Modality: Fingerprint
+Device ID: device_a7731
+Location: Berlin, Germany
+Similarity Scores: 0.97, 0.97, 0.97, 0.97, 0.97, 0.97, 0.97, 0.97 (8 attempts)
+
+Summary:
+A replay attack was detected against user_1137 over a 75-second window.
+Eight consecutive fingerprint authentication attempts were recorded from device_a7731,
+all producing an identical similarity score of 0.97. The device was known to the user
+but the score variance of exactly 0.000 across 8 attempts is a definitive replay indicator,
+as legitimate biometric samples always exhibit minor biological variation.
+
+Anomaly Signals Detected:
+- Eight consecutive identical scores (variance = 0.000)
+- All attempts within 75-second window
+- Score 0.97 matches user's historical average (confirms stolen legitimate sample)
+- No liveness variation detected
+
+Agent Analysis:
+Supervisor Agent flagged the attempt count and score consistency immediately.
+Anomaly Detection Agent confirmed REPLAY_ATTACK with HIGH confidence based on
+zero score variance across 8 attempts. RAG Agent retrieved NIST SP 800-76
+documentation on replay attack detection thresholds. Decision Agent assigned
+risk score 8.8/10 and recommended LOCK_PENDING_REVIEW.
+
+Human Review:
+Required: YES
+Operator: Admin_Sara
+Decision: Account locked. User contacted via secondary channel.
+Outcome: User confirmed they had not initiated any authentication attempts.
+Physical device had been stolen from user 2 days prior.
+
+Lessons Learned:
+- Score variance monitoring is the most reliable replay attack detector
+- Rate limiting must apply even to high-scoring attempts
+- Device theft should trigger automatic template re-enrollment
+
+============================================
+INCIDENT REPORT #003
+============================================
+Date: 2024-02-19 09:15:33 UTC
+Incident ID: INC-2024-003
+Severity: HIGH
+Status: RESOLVED
+
+User ID: user_2209
+Modality: Face Recognition
+Device ID: device_b9921
+Location: London, UK
+Similarity Scores: 0.41, 0.48, 0.55, 0.63, 0.70, 0.78, 0.85, 0.91, 0.96
+
+Summary:
+A hill-climbing brute force attack was detected against user_2209.
+Nine consecutive authentication attempts showed a clear monotonically increasing
+score pattern, rising from 0.41 to 0.96 over approximately 4 minutes.
+This pattern is the definitive behavioral signature of an automated hill-climbing
+attack where synthetic face images are iteratively modified based on score feedback.
+
+Anomaly Signals Detected:
+- Nine consecutive attempts in single session
+- Monotonically increasing scores across all attempts
+- Score increase rate of approximately 0.07 per attempt (consistent with automated tooling)
+- Device device_b9921 is known but score pattern inconsistent with user behavior
+- Automated request intervals (regular 25-second spacing)
+
+Agent Analysis:
+Anomaly Detection Agent flagged BRUTE_FORCE with HIGH confidence after detecting
+the monotonic score increase pattern. RAG Agent retrieved NIST IR 7151 documentation
+on hill-climbing attack detection. Decision Agent assigned risk score 9.1/10 and
+recommended BLOCK_IMMEDIATELY.
+
+Human Review:
+Required: YES
+Operator: Admin_Karim
+Decision: Immediate block confirmed. Security team alerted.
+Outcome: Attack source traced to compromised API endpoint exposing score feedback.
+Score feedback API was patched to return only pass/fail without exact scores.
+
+Lessons Learned:
+- Never expose exact similarity scores to client applications
+- Implement exponential backoff after failed attempts
+- Monitor for regular interval attempts as indicator of automated tooling
+
+============================================
+INCIDENT REPORT #004
+============================================
+Date: 2024-03-07 20:44:12 UTC
+Incident ID: INC-2024-004
+Severity: MEDIUM
+Status: FALSE POSITIVE
+
+User ID: user_3392
+Modality: Iris
+Device ID: device_new_iphone
+Location: Dubai, UAE
+Similarity Score: 0.94 (attempt 1)
+
+Summary:
+An authentication event from user_3392 was flagged as a potential deepfake injection
+due to an unknown device and location combination. The user authenticated from a new
+iPhone device while traveling in Dubai for a business trip. The high score on first
+attempt from an unknown device and location triggered the deepfake detection heuristic.
+
+Anomaly Signals Detected:
+- Unknown device ID (new phone)
+- Unknown location (user normally authenticates from Amsterdam)
+- High score on first attempt (0.94)
+
+Agent Analysis:
+Anomaly Detection Agent flagged DEEPFAKE_INJECTION with MEDIUM confidence.
+The confidence was medium rather than high because the score of 0.94, while high,
+is consistent with the user's historical average. Decision Agent assigned risk score
+6.2/10 and recommended LOCK_PENDING_REVIEW, requiring human review.
+
+Human Review:
+Required: YES
+Operator: Admin_Sara
+Decision: False positive confirmed after user verification via secondary channel.
+User confirmed travel to Dubai and new device purchase.
+Outcome: Account unlocked. New device and location added to user profile.
+
+Lessons Learned:
+- Travel patterns should be incorporated into user risk profiles
+- Secondary verification channel is critical for medium-confidence cases
+- New device enrollment flow should be separated from standard authentication
+
+============================================
+INCIDENT REPORT #005
+============================================
+Date: 2024-03-22 11:30:59 UTC
+Incident ID: INC-2024-005
+Severity: HIGH
+Status: RESOLVED
+
+User ID: user_5571
+Modality: Fingerprint
+Device ID: device_c1142
+Location: São Paulo, Brazil
+Similarity Scores: 0.32, 0.29, 0.41, 0.88, 0.91
+
+Summary:
+A presentation attack using a gelatin fingerprint mold was detected against user_5571.
+Three early attempts with low scores (0.29-0.41) followed by two high-scoring attempts
+(0.88, 0.91) suggests the attacker was adjusting artifact placement on the sensor.
+The score pattern of multiple failures followed by sudden high scores is a primary
+presentation attack indicator.
+
+Anomaly Signals Detected:
+- Score pattern: multiple low scores followed by sudden high scores
+- High attempt count in session (5 attempts)
+- Score variance extremely high (0.241) indicating artifact positioning adjustments
+- Device is known but score pattern completely inconsistent with user history
+
+Agent Analysis:
+Anomaly Detection Agent flagged PRESENTATION_ATTACK with HIGH confidence.
+RAG Agent retrieved ISO 30107-3 PAD documentation confirming this score pattern
+as a classic fingerprint mold attack signature. Decision Agent assigned risk score
+8.3/10 and recommended LOCK_PENDING_REVIEW.
+
+Human Review:
+Required: YES
+Operator: Admin_Karim
+Decision: Account locked. Physical security review of sensor location initiated.
+Outcome: CCTV footage confirmed individual using fingerprint artifact at sensor.
+Law enforcement notified.
+
+Lessons Learned:
+- Physical sensor locations require CCTV monitoring
+- Liveness detection hardware (capacitive sensors) would have detected this attack
+- Score pattern analysis is effective even without liveness hardware
+
+============================================
+INCIDENT REPORT #006
+============================================
+Date: 2024-04-10 02:17:44 UTC
+Incident ID: INC-2024-006
+Severity: CRITICAL
+Status: RESOLVED
+
+User ID: user_0088
+Modality: Face Recognition
+Device ID: device_unknown_vx7
+Location: Bucharest, Romania
+Similarity Score: 0.99 (attempt 1)
+
+Summary:
+A confirmed deepfake injection attack was detected against user_0088, a system
+administrator account. A perfect score of 0.99 was achieved on the first attempt
+from an unknown device in Bucharest, Romania. The user's entire authentication
+history was from Tokyo, Japan. Given the administrative privileges of this account,
+the system assigned CRITICAL severity.
+
+Anomaly Signals Detected:
+- Perfect score 0.99 on first attempt
+- Completely unknown device
+- Geographic location 9,000km from user's normal location
+- High-privilege account (administrator)
+- Authentication at 02:17 UTC (outside all historical patterns)
+
+Agent Analysis:
+Anomaly Detection Agent flagged DEEPFAKE_INJECTION with HIGH confidence.
+Decision Agent assigned maximum risk score 10.0/10 and recommended BLOCK_IMMEDIATELY.
+Given CONFIRMED_ATTACK verdict on a privileged account, human review was mandatory.
+
+Human Review:
+Required: YES
+Operator: Admin_Sara
+Decision: Immediate block. All sessions for user_0088 invalidated. Security incident declared.
+Outcome: Full forensic investigation. Template exfiltration traced to insider threat.
+User_0088 template had been copied from backup storage by a malicious insider.
+
+Lessons Learned:
+- Privileged accounts require stricter authentication controls and lower thresholds
+- Biometric template storage must be encrypted and access-logged
+- Insider threat monitoring must cover backup storage access
+- Geographic checks alone would have caught this immediately
+
+============================================
+INCIDENT REPORT #007
+============================================
+Date: 2024-05-05 16:52:11 UTC
+Incident ID: INC-2024-007
+Severity: MEDIUM
+Status: RESOLVED
+
+User ID: user_7734
+Modality: Face Recognition
+Device ID: device_d4421
+Location: Madrid, Spain
+Similarity Scores: 0.71, 0.73, 0.70, 0.72, 0.71, 0.73
+
+Summary:
+An account compromise was detected for user_7734. Six authentication attempts
+from a known device in Madrid produced scores consistently around 0.71-0.73,
+slightly below the user's historical average of 0.89. The location was in the
+user's known locations list but the score range was anomalous, suggesting
+someone other than the legitimate user was authenticating.
+
+Anomaly Signals Detected:
+- Scores consistently below user's historical average by 0.17
+- Six attempts without successful authentication
+- Score range inconsistent with enrolled template quality
+- Time of authentication outside user's normal pattern
+
+Agent Analysis:
+Anomaly Detection Agent flagged ACCOUNT_COMPROMISE with MEDIUM confidence.
+Lower confidence because device and location were familiar. RAG Agent retrieved
+NIST SP 800-63B documentation on behavioral anomaly detection. Decision Agent
+assigned risk score 6.8/10 and recommended SEND_ALERT with monitoring.
+
+Human Review:
+Required: YES (medium confidence)
+Operator: Admin_Sara
+Decision: Alert sent to user. Additional verification requested.
+Outcome: User confirmed sharing device temporarily with a family member.
+Legitimate low-risk event. No action taken beyond logging.
+
+Lessons Learned:
+- Shared device scenarios require user education about authentication security
+- Score range anomalies without location or device anomalies warrant monitoring not blocking
+- Medium confidence cases benefit most from human review

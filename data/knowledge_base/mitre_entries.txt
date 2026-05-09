@@ -1,0 +1,274 @@
+MITRE ATT&CK FRAMEWORK — BIOMETRIC AUTHENTICATION RELEVANT ENTRIES
+===================================================================
+Extracted and adapted from the MITRE ATT&CK Enterprise Framework
+for use in biometric authentication security monitoring.
+Source: https://attack.mitre.org
+===================================================================
+
+===================================================================
+TECHNIQUE T1110 — BRUTE FORCE
+===================================================================
+
+Tactic: Credential Access
+Platform: Linux, macOS, Windows, Network, Identity Provider
+Permissions Required: None
+Data Sources: Application Log, Authentication Log, User Account
+
+Description:
+Adversaries may use brute force techniques to gain access to accounts when passwords
+or biometric templates are unknown or when password hashes are obtained. Without
+knowledge of the credential, an adversary may systematically guess the credential using
+a repetitive or iterative mechanism. Brute forcing credentials may take place at various
+points during an intrusion, including prior to initial access or post-compromise.
+
+In biometric systems, brute force manifests as the hill-climbing attack where an adversary
+submits iteratively modified biometric samples and uses the similarity score as a feedback
+signal to converge toward a sample that exceeds the authentication threshold. This is
+particularly dangerous when authentication systems return exact similarity scores rather
+than binary pass/fail responses.
+
+Sub-techniques:
+- T1110.001 Password Guessing: Adapted to biometric as iterative sample modification
+- T1110.002 Password Cracking: Adapted to biometric as template reconstruction from hashes
+- T1110.003 Password Spraying: Adapted to biometric as cross-user template testing
+- T1110.004 Credential Stuffing: Adapted to biometric as stolen template reuse across systems
+
+Detection:
+Monitor authentication logs for large numbers of authentication failures.
+Monitor for many failed authentication attempts across various accounts that may result
+from password spraying attempts. Monitor for suspicious account behavior across systems
+that share accounts, whether domain or cloud based.
+
+In biometric context specifically:
+- Monitor for monotonically increasing similarity scores across attempts
+- Alert on more than 5 failed biometric authentication attempts per session
+- Implement exponential backoff and session lockout policies
+- Never expose raw similarity scores to client applications
+
+Mitigation:
+- M1036 Account Use Policies: Set account lockout policies after a certain number of attempts
+- M1032 Multi-factor Authentication: Use multi-factor authentication
+- M1027 Password Policies: Refer to NIST guidelines for biometric quality standards
+- Obfuscate biometric score feedback to prevent hill-climbing optimization
+
+===================================================================
+TECHNIQUE T1550 — USE ALTERNATE AUTHENTICATION MATERIAL
+===================================================================
+
+Tactic: Defense Evasion, Lateral Movement
+Platform: Windows, SaaS, Identity Provider, Containers
+Permissions Required: None
+Data Sources: Active Directory, Application Log, Logon Session, User Account
+
+Description:
+Adversaries may use alternate authentication material, such as password hashes,
+Kerberos tickets, and application access tokens, in order to move laterally within
+an environment and bypass normal system access controls.
+
+In biometric authentication systems, this technique corresponds directly to replay attacks
+where an adversary captures a valid biometric authentication token or sample and reuses it
+without modification. The adversary does not need to crack or reconstruct the biometric —
+they simply reuse the captured authentic material.
+
+Sub-techniques:
+- T1550.001 Application Access Token: Adapted to biometric as stolen session tokens
+- T1550.002 Pass the Hash: Adapted to biometric as replay of captured biometric data
+- T1550.003 Pass the Ticket: Adapted to biometric as reuse of authentication certificates
+- T1550.004 Web Session Cookie: Web-based biometric authentication session hijacking
+
+Biometric Replay Attack Specifics:
+A biometric replay attack captures a legitimate authentication attempt (face image, fingerprint
+scan, iris capture) either from the network transmission, from storage, or through physical
+observation, and replays it to the authentication sensor or software pipeline.
+
+Indicators of Compromise in Biometric Context:
+- Identical similarity scores across multiple authentication attempts (variance near zero)
+- Authentication attempts at intervals inconsistent with human behavior
+- Multiple rapid authentication attempts within seconds of each other
+- Score values perfectly matching historical successful authentication scores
+
+Detection:
+Monitor for attempts to use credentials that were used recently from a different source.
+In biometric context:
+- Implement liveness detection to reject static replayed samples
+- Monitor similarity score variance — legitimate biometric samples always vary slightly
+- Implement challenge-response requiring dynamic biometric actions
+- Log and monitor all authentication metadata including device, location, timing
+
+Mitigation:
+- M1026 Privileged Account Management: Apply principle of least privilege
+- M1018 User Account Management: Limit credential overlap across accounts
+- Implement ISO 30107-3 compliant Presentation Attack Detection
+- Require dynamic liveness challenges for high-privilege accounts
+
+===================================================================
+TECHNIQUE T1078 — VALID ACCOUNTS
+===================================================================
+
+Tactic: Defense Evasion, Persistence, Privilege Escalation, Initial Access
+Platform: Linux, macOS, Windows, Network, Identity Provider, SaaS
+Permissions Required: None
+Data Sources: Authentication Log, User Account, Logon Session
+
+Description:
+Adversaries may obtain and abuse credentials of existing accounts as a means of gaining
+initial access, persistence, privilege escalation, or defense evasion. Compromised credentials
+may be used to bypass access controls placed on various resources on systems within the network
+and may even be used for persistent access to remote systems and externally available services.
+
+In biometric systems, this corresponds to account compromise scenarios where an adversary
+gains access to a user's biometric template through data breach, insider threat, or
+social engineering and uses it to authenticate as that user from a different context.
+
+Sub-techniques:
+- T1078.001 Default Accounts: Systems with default biometric enrollment credentials
+- T1078.002 Domain Accounts: Enterprise biometric system account compromise
+- T1078.003 Local Accounts: Device-level biometric authentication bypass
+- T1078.004 Cloud Accounts: Cloud-based biometric identity provider compromise
+
+Account Compromise in Biometric Context:
+Unlike password compromise, biometric template theft is permanent — a user cannot change
+their fingerprint or face. This makes biometric data breach significantly more severe than
+password breach. Key indicators that valid accounts are being used maliciously in biometric
+systems include contextual anomalies rather than credential anomalies.
+
+Behavioral Indicators of Biometric Account Compromise:
+- Legitimate user credentials used from an unknown geographic location
+- Authentication from a device not associated with the legitimate user
+- Authentication at times inconsistent with the user's established patterns
+- Simultaneous or near-simultaneous authentication from geographically impossible locations
+- Scores within normal range for the user but context completely anomalous
+
+Detection:
+Monitor for activity from unusual sources. In biometric context:
+- Establish behavioral baselines for each user including typical devices, locations, and times
+- Alert on authentication from locations that are geographically impossible given recent activity
+- Monitor for concurrent sessions from different geographic locations
+- Implement continuous authentication to detect session takeover post-initial authentication
+
+Mitigation:
+- M1036 Account Use Policies: Configure account activity monitoring
+- M1032 Multi-factor Authentication: Require additional verification for anomalous contexts
+- M1027 Password Policies: Enforce biometric template encryption at rest and in transit
+- Implement zero-trust architecture requiring continuous authentication validation
+
+===================================================================
+TECHNIQUE T1566 — PHISHING (ADAPTED FOR BIOMETRIC CONTEXT)
+===================================================================
+
+Tactic: Initial Access
+Platform: Linux, macOS, Windows, SaaS, Identity Provider
+Permissions Required: None
+Data Sources: Application Log, File, Network Traffic, Process
+
+Description:
+Adversaries may send phishing messages to gain access to victim systems. In the context
+of biometric security, phishing and social engineering techniques are adapted to capture
+biometric data from victims. This represents the initial access phase that enables
+subsequent biometric impersonation attacks.
+
+Biometric-Specific Phishing Variants:
+- Fake biometric enrollment portals that capture face images or fingerprint scans
+- Malicious mobile applications that harvest biometric data under legitimate pretense
+- Social engineering to obtain photographs or videos used to generate deepfake samples
+- Man-in-the-middle attacks on biometric authentication data transmission
+
+Deepfake Attack Pipeline:
+1. Initial Access: Attacker collects target biometric data (public photos, social media)
+2. Weaponization: AI tools generate synthetic biometric samples matching the target
+3. Delivery: Synthetic samples are injected into the biometric authentication pipeline
+4. Exploitation: Authentication system accepts synthetic sample as legitimate
+
+Indicators of Deepfake Injection Attack:
+- Perfect or near-perfect similarity score on first authentication attempt
+- Authentication from infrastructure not associated with legitimate user
+- No prior authentication history for this user-device-location combination
+- Authentication at unusual times with no contextual explanation
+- Score does not reflect natural biological variation patterns
+
+Detection:
+Monitor authentication pipeline for injection points. In biometric context:
+- Implement cryptographic attestation of biometric data capture hardware
+- Monitor for authentication requests that bypass standard capture pipeline
+- Detect statistical anomalies in similarity score distributions
+- Implement adversarial example detection on biometric inputs
+
+Mitigation:
+- M1049 Antivirus/Antimalware: Deploy detection for deepfake generation tools
+- M1031 Network Intrusion Prevention: Monitor biometric data transmission
+- Implement ISO 30107 PAD at all authentication endpoints
+- Require hardware-attested biometric capture for high-security applications
+
+===================================================================
+TECHNIQUE T1557 — ADVERSARY-IN-THE-MIDDLE
+===================================================================
+
+Tactic: Credential Access, Collection
+Platform: Linux, macOS, Windows, Network
+Permissions Required: None
+Data Sources: Network Traffic, Application Log
+
+Description:
+Adversaries may attempt to position themselves between two or more networked devices
+using an adversary-in-the-middle technique to support follow-on behaviors such as
+network sniffing or transmitted data manipulation.
+
+In biometric authentication systems, adversary-in-the-middle attacks target the
+transmission channel between the biometric capture device and the authentication server.
+The adversary can either capture biometric data for later replay or manipulate the
+similarity score returned by the authentication engine.
+
+Biometric AITM Attack Variants:
+- Score Manipulation: Intercepting and modifying similarity scores in transit to force pass
+- Template Interception: Capturing biometric templates transmitted for enrollment or verification
+- Session Hijacking: Capturing authentication tokens after successful biometric verification
+- Pipeline Injection: Injecting synthetic biometric data into the capture pipeline
+
+Score Manipulation Attack Indicators:
+- Authentication events with similarity scores that appear rounded or modified
+- Scores that do not follow the statistical distribution expected for the enrolled template
+- Network anomalies coinciding with authentication events
+- Authentication succeeding despite expected failure conditions
+
+Detection:
+Monitor network traffic for signs of protocol manipulation. In biometric context:
+- Implement end-to-end encryption for all biometric data transmission
+- Use cryptographic signing of similarity scores to detect tampering
+- Monitor for network anomalies coinciding with authentication events
+- Implement certificate pinning in biometric authentication clients
+
+Mitigation:
+- M1041 Encrypt Sensitive Information: Encrypt biometric data in transit
+- M1037 Filter Network Traffic: Implement network-level monitoring
+- M1035 Limit Access to Resource Over Network: Restrict biometric server access
+- Implement mutual TLS authentication between biometric components
+
+===================================================================
+DETECTION STRATEGY SUMMARY
+===================================================================
+
+Priority Detection Rules for Biometric Systems:
+
+Rule 1 — Replay Detection:
+Alert when similarity score variance across 3 or more attempts is less than 0.005.
+Severity: HIGH. Action: Lock pending review.
+
+Rule 2 — Hill-Climbing Detection:
+Alert when scores show monotonic increase across 4 or more consecutive attempts.
+Severity: HIGH. Action: Block immediately.
+
+Rule 3 — Deepfake Injection Detection:
+Alert when score exceeds 0.95 on first attempt from unknown device and location.
+Severity: CRITICAL. Action: Block immediately with human review.
+
+Rule 4 — Presentation Attack Detection:
+Alert when score variance exceeds 0.05 with attempt count greater than 4.
+Severity: HIGH. Action: Lock pending review.
+
+Rule 5 — Account Compromise Detection:
+Alert when known user authenticates from unknown device AND unknown location simultaneously.
+Severity: HIGH. Action: Lock pending review with operator alert.
+
+Rule 6 — Brute Force Rate Limiting:
+Alert when attempt count exceeds 6 in any 5-minute session window.
+Severity: MEDIUM to HIGH depending on score pattern. Action: Progressive lockout.

@@ -1,0 +1,434 @@
+[
+  {
+    "user_id": "user_1001",
+    "timestamp": "2024-06-01T08:32:11Z",
+    "similarity_score": 0.87,
+    "attempt_number": 1,
+    "device_id": "device_a1001",
+    "location": "Paris, France",
+    "modality": "face"
+  },
+  {
+    "user_id": "user_1002",
+    "timestamp": "2024-06-01T09:11:05Z",
+    "similarity_score": 0.91,
+    "attempt_number": 1,
+    "device_id": "device_b2002",
+    "location": "London, UK",
+    "modality": "fingerprint"
+  },
+  {
+    "user_id": "user_1003",
+    "timestamp": "2024-06-01T09:45:22Z",
+    "similarity_score": 0.83,
+    "attempt_number": 1,
+    "device_id": "device_c3003",
+    "location": "Berlin, Germany",
+    "modality": "iris"
+  },
+  {
+    "user_id": "user_1001",
+    "timestamp": "2024-06-01T10:02:44Z",
+    "similarity_score": 0.88,
+    "attempt_number": 1,
+    "device_id": "device_a1001",
+    "location": "Paris, France",
+    "modality": "face"
+  },
+  {
+    "user_id": "user_1004",
+    "timestamp": "2024-06-01T10:30:19Z",
+    "similarity_score": 0.79,
+    "attempt_number": 1,
+    "device_id": "device_d4004",
+    "location": "Amsterdam, Netherlands",
+    "modality": "fingerprint"
+  },
+  {
+    "user_id": "user_1002",
+    "timestamp": "2024-06-01T11:00:00Z",
+    "similarity_score": 0.90,
+    "attempt_number": 1,
+    "device_id": "device_b2002",
+    "location": "London, UK",
+    "modality": "fingerprint"
+  },
+  {
+    "user_id": "user_replay_01",
+    "timestamp": "2024-06-02T14:00:01Z",
+    "similarity_score": 0.97,
+    "attempt_number": 1,
+    "device_id": "device_r001",
+    "location": "Madrid, Spain",
+    "modality": "face"
+  },
+  {
+    "user_id": "user_replay_01",
+    "timestamp": "2024-06-02T14:00:12Z",
+    "similarity_score": 0.97,
+    "attempt_number": 2,
+    "device_id": "device_r001",
+    "location": "Madrid, Spain",
+    "modality": "face"
+  },
+  {
+    "user_id": "user_replay_01",
+    "timestamp": "2024-06-02T14:00:23Z",
+    "similarity_score": 0.97,
+    "attempt_number": 3,
+    "device_id": "device_r001",
+    "location": "Madrid, Spain",
+    "modality": "face"
+  },
+  {
+    "user_id": "user_replay_01",
+    "timestamp": "2024-06-02T14:00:34Z",
+    "similarity_score": 0.97,
+    "attempt_number": 4,
+    "device_id": "device_r001",
+    "location": "Madrid, Spain",
+    "modality": "face"
+  },
+  {
+    "user_id": "user_replay_01",
+    "timestamp": "2024-06-02T14:00:45Z",
+    "similarity_score": 0.97,
+    "attempt_number": 5,
+    "device_id": "device_r001",
+    "location": "Madrid, Spain",
+    "modality": "face"
+  },
+  {
+    "user_id": "user_replay_01",
+    "timestamp": "2024-06-02T14:00:56Z",
+    "similarity_score": 0.97,
+    "attempt_number": 6,
+    "device_id": "device_r001",
+    "location": "Madrid, Spain",
+    "modality": "face"
+  },
+  {
+    "user_id": "user_replay_01",
+    "timestamp": "2024-06-02T14:01:07Z",
+    "similarity_score": 0.97,
+    "attempt_number": 7,
+    "device_id": "device_r001",
+    "location": "Madrid, Spain",
+    "modality": "face"
+  },
+  {
+    "user_id": "user_replay_01",
+    "timestamp": "2024-06-02T14:01:18Z",
+    "similarity_score": 0.97,
+    "attempt_number": 8,
+    "device_id": "device_r001",
+    "location": "Madrid, Spain",
+    "modality": "face"
+  },
+  {
+    "user_id": "user_deepfake_01",
+    "timestamp": "2024-06-03T03:17:44Z",
+    "similarity_score": 0.99,
+    "attempt_number": 1,
+    "device_id": "device_unknown_df01",
+    "location": "Lagos, Nigeria",
+    "modality": "face"
+  },
+  {
+    "user_id": "user_deepfake_02",
+    "timestamp": "2024-06-03T04:22:11Z",
+    "similarity_score": 0.98,
+    "attempt_number": 1,
+    "device_id": "device_unknown_df02",
+    "location": "Bucharest, Romania",
+    "modality": "face"
+  },
+  {
+    "user_id": "user_bruteforce_01",
+    "timestamp": "2024-06-04T11:00:00Z",
+    "similarity_score": 0.41,
+    "attempt_number": 1,
+    "device_id": "device_bf001",
+    "location": "Warsaw, Poland",
+    "modality": "fingerprint"
+  },
+  {
+    "user_id": "user_bruteforce_01",
+    "timestamp": "2024-06-04T11:00:25Z",
+    "similarity_score": 0.48,
+    "attempt_number": 2,
+    "device_id": "device_bf001",
+    "location": "Warsaw, Poland",
+    "modality": "fingerprint"
+  },
+  {
+    "user_id": "user_bruteforce_01",
+    "timestamp": "2024-06-04T11:00:50Z",
+    "similarity_score": 0.55,
+    "attempt_number": 3,
+    "device_id": "device_bf001",
+    "location": "Warsaw, Poland",
+    "modality": "fingerprint"
+  },
+  {
+    "user_id": "user_bruteforce_01",
+    "timestamp": "2024-06-04T11:01:15Z",
+    "similarity_score": 0.63,
+    "attempt_number": 4,
+    "device_id": "device_bf001",
+    "location": "Warsaw, Poland",
+    "modality": "fingerprint"
+  },
+  {
+    "user_id": "user_bruteforce_01",
+    "timestamp": "2024-06-04T11:01:40Z",
+    "similarity_score": 0.71,
+    "attempt_number": 5,
+    "device_id": "device_bf001",
+    "location": "Warsaw, Poland",
+    "modality": "fingerprint"
+  },
+  {
+    "user_id": "user_bruteforce_01",
+    "timestamp": "2024-06-04T11:02:05Z",
+    "similarity_score": 0.79,
+    "attempt_number": 6,
+    "device_id": "device_bf001",
+    "location": "Warsaw, Poland",
+    "modality": "fingerprint"
+  },
+  {
+    "user_id": "user_bruteforce_01",
+    "timestamp": "2024-06-04T11:02:30Z",
+    "similarity_score": 0.86,
+    "attempt_number": 7,
+    "device_id": "device_bf001",
+    "location": "Warsaw, Poland",
+    "modality": "fingerprint"
+  },
+  {
+    "user_id": "user_bruteforce_01",
+    "timestamp": "2024-06-04T11:02:55Z",
+    "similarity_score": 0.93,
+    "attempt_number": 8,
+    "device_id": "device_bf001",
+    "location": "Warsaw, Poland",
+    "modality": "fingerprint"
+  },
+  {
+    "user_id": "user_bruteforce_01",
+    "timestamp": "2024-06-04T11:03:20Z",
+    "similarity_score": 0.97,
+    "attempt_number": 9,
+    "device_id": "device_bf001",
+    "location": "Warsaw, Poland",
+    "modality": "fingerprint"
+  },
+  {
+    "user_id": "user_presentation_01",
+    "timestamp": "2024-06-05T16:10:01Z",
+    "similarity_score": 0.32,
+    "attempt_number": 1,
+    "device_id": "device_p001",
+    "location": "Rome, Italy",
+    "modality": "fingerprint"
+  },
+  {
+    "user_id": "user_presentation_01",
+    "timestamp": "2024-06-05T16:11:30Z",
+    "similarity_score": 0.29,
+    "attempt_number": 2,
+    "device_id": "device_p001",
+    "location": "Rome, Italy",
+    "modality": "fingerprint"
+  },
+  {
+    "user_id": "user_presentation_01",
+    "timestamp": "2024-06-05T16:13:00Z",
+    "similarity_score": 0.44,
+    "attempt_number": 3,
+    "device_id": "device_p001",
+    "location": "Rome, Italy",
+    "modality": "fingerprint"
+  },
+  {
+    "user_id": "user_presentation_01",
+    "timestamp": "2024-06-05T16:14:30Z",
+    "similarity_score": 0.88,
+    "attempt_number": 4,
+    "device_id": "device_p001",
+    "location": "Rome, Italy",
+    "modality": "fingerprint"
+  },
+  {
+    "user_id": "user_presentation_01",
+    "timestamp": "2024-06-05T16:16:00Z",
+    "similarity_score": 0.91,
+    "attempt_number": 5,
+    "device_id": "device_p001",
+    "location": "Rome, Italy",
+    "modality": "fingerprint"
+  },
+  {
+    "user_id": "user_compromise_01",
+    "timestamp": "2024-06-06T02:44:33Z",
+    "similarity_score": 0.86,
+    "attempt_number": 1,
+    "device_id": "device_unknown_c01",
+    "location": "Shanghai, China",
+    "modality": "iris"
+  },
+  {
+    "user_id": "user_compromise_02",
+    "timestamp": "2024-06-06T03:15:22Z",
+    "similarity_score": 0.84,
+    "attempt_number": 1,
+    "device_id": "device_unknown_c02",
+    "location": "Moscow, Russia",
+    "modality": "face"
+  },
+  {
+    "user_id": "user_1005",
+    "timestamp": "2024-06-07T09:00:11Z",
+    "similarity_score": 0.85,
+    "attempt_number": 1,
+    "device_id": "device_e5005",
+    "location": "Lisbon, Portugal",
+    "modality": "face"
+  },
+  {
+    "user_id": "user_1006",
+    "timestamp": "2024-06-07T09:30:44Z",
+    "similarity_score": 0.92,
+    "attempt_number": 1,
+    "device_id": "device_f6006",
+    "location": "Vienna, Austria",
+    "modality": "fingerprint"
+  },
+  {
+    "user_id": "user_1007",
+    "timestamp": "2024-06-07T10:05:09Z",
+    "similarity_score": 0.78,
+    "attempt_number": 1,
+    "device_id": "device_g7007",
+    "location": "Brussels, Belgium",
+    "modality": "iris"
+  },
+  {
+    "user_id": "user_1003",
+    "timestamp": "2024-06-07T10:45:33Z",
+    "similarity_score": 0.81,
+    "attempt_number": 1,
+    "device_id": "device_c3003",
+    "location": "Berlin, Germany",
+    "modality": "iris"
+  },
+  {
+    "user_id": "user_1004",
+    "timestamp": "2024-06-07T11:22:17Z",
+    "similarity_score": 0.77,
+    "attempt_number": 1,
+    "device_id": "device_d4004",
+    "location": "Amsterdam, Netherlands",
+    "modality": "fingerprint"
+  },
+  {
+    "user_id": "user_replay_02",
+    "timestamp": "2024-06-08T20:05:01Z",
+    "similarity_score": 0.94,
+    "attempt_number": 1,
+    "device_id": "device_r002",
+    "location": "Toronto, Canada",
+    "modality": "iris"
+  },
+  {
+    "user_id": "user_replay_02",
+    "timestamp": "2024-06-08T20:05:14Z",
+    "similarity_score": 0.94,
+    "attempt_number": 2,
+    "device_id": "device_r002",
+    "location": "Toronto, Canada",
+    "modality": "iris"
+  },
+  {
+    "user_id": "user_replay_02",
+    "timestamp": "2024-06-08T20:05:27Z",
+    "similarity_score": 0.94,
+    "attempt_number": 3,
+    "device_id": "device_r002",
+    "location": "Toronto, Canada",
+    "modality": "iris"
+  },
+  {
+    "user_id": "user_replay_02",
+    "timestamp": "2024-06-08T20:05:40Z",
+    "similarity_score": 0.94,
+    "attempt_number": 4,
+    "device_id": "device_r002",
+    "location": "Toronto, Canada",
+    "modality": "iris"
+  },
+  {
+    "user_id": "user_replay_02",
+    "timestamp": "2024-06-08T20:05:53Z",
+    "similarity_score": 0.94,
+    "attempt_number": 5,
+    "device_id": "device_r002",
+    "location": "Toronto, Canada",
+    "modality": "iris"
+  },
+  {
+    "user_id": "user_1001",
+    "timestamp": "2024-06-09T08:15:22Z",
+    "similarity_score": 0.89,
+    "attempt_number": 1,
+    "device_id": "device_a1001",
+    "location": "Paris, France",
+    "modality": "face"
+  },
+  {
+    "user_id": "user_1002",
+    "timestamp": "2024-06-09T09:44:01Z",
+    "similarity_score": 0.93,
+    "attempt_number": 1,
+    "device_id": "device_b2002",
+    "location": "London, UK",
+    "modality": "fingerprint"
+  },
+  {
+    "user_id": "user_deepfake_03",
+    "timestamp": "2024-06-10T01:05:39Z",
+    "similarity_score": 0.97,
+    "attempt_number": 1,
+    "device_id": "device_unknown_df03",
+    "location": "Nairobi, Kenya",
+    "modality": "face"
+  },
+  {
+    "user_id": "user_1008",
+    "timestamp": "2024-06-10T09:00:00Z",
+    "similarity_score": 0.82,
+    "attempt_number": 1,
+    "device_id": "device_h8008",
+    "location": "Stockholm, Sweden",
+    "modality": "face"
+  },
+  {
+    "user_id": "user_1009",
+    "timestamp": "2024-06-10T10:30:15Z",
+    "similarity_score": 0.88,
+    "attempt_number": 1,
+    "device_id": "device_i9009",
+    "location": "Oslo, Norway",
+    "modality": "fingerprint"
+  },
+  {
+    "user_id": "user_1010",
+    "timestamp": "2024-06-10T11:45:30Z",
+    "similarity_score": 0.76,
+    "attempt_number": 1,
+    "device_id": "device_j1010",
+    "location": "Copenhagen, Denmark",
+    "modality": "iris"
+  }
+]

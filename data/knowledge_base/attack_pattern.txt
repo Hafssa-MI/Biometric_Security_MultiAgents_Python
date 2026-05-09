@@ -1,0 +1,185 @@
+BIOMETRIC ATTACK PATTERNS — BIOMETRICGUARD REFERENCE DOCUMENT
+==============================================================
+
+This document describes the primary attack types targeting biometric authentication systems,
+their behavioral signatures, detection thresholds, and indicators of compromise.
+
+==============================================================
+1. REPLAY ATTACK
+==============================================================
+
+Definition:
+A replay attack occurs when an adversary captures a previously recorded valid biometric sample
+and replays it to the authentication system to gain unauthorized access. The attacker does not
+need to generate a new synthetic sample — they simply reuse a legitimate one.
+
+Behavioral Signatures:
+- Multiple authentication attempts with identical or near-identical similarity scores (variance < 0.001)
+- High success rate across multiple attempts (score consistently above threshold)
+- No natural biological variation in scores across attempts (real biometric samples always vary slightly)
+- Attempts occur in rapid succession (multiple attempts within 30 to 90 seconds)
+- Same device ID across all replay attempts
+- Score values clustering tightly around a single value (e.g., always 0.97, 0.97, 0.97)
+
+Detection Thresholds:
+- Flag if similarity score variance across 3 or more attempts is less than 0.005
+- Flag if 5 or more attempts occur within 120 seconds with scores above 0.90
+- Flag if attempt_number exceeds 3 with identical scores
+
+Risk Level: HIGH
+Recommended Action: LOCK_PENDING_REVIEW or BLOCK_IMMEDIATELY
+
+Countermeasures:
+- Liveness detection (ISO 30107-3 PAD — Presentation Attack Detection)
+- Challenge-response mechanisms requiring dynamic biometric input
+- Score variance monitoring across session attempts
+- Rate limiting on authentication attempts per session
+
+Standards Reference:
+- ISO/IEC 30107-3: Biometric presentation attack detection
+- NIST SP 800-76: Biometric specifications for personal identity verification
+- FIDO Alliance FIDO2 standard liveness requirements
+
+==============================================================
+2. BRUTE FORCE / HILL-CLIMBING ATTACK
+==============================================================
+
+Definition:
+A hill-climbing attack is a sophisticated brute force technique where the adversary iteratively
+modifies a synthetic biometric sample based on the similarity score feedback received from the
+authentication system. Each attempt uses the score to guide the next modification, gradually
+converging toward a score that exceeds the authentication threshold.
+
+Behavioral Signatures:
+- Many consecutive authentication attempts by the same user (typically 10 or more)
+- Similarity scores that gradually and consistently increase across attempts
+- Attempts occur at regular intervals (automated tooling)
+- Score progression pattern: e.g., 0.45, 0.51, 0.58, 0.64, 0.71, 0.79, 0.85, 0.91
+- Different device IDs may appear as attacker rotates through devices
+- No successful authentication in early attempts followed by eventual success
+
+Detection Thresholds:
+- Flag if more than 6 attempts occur in a single session
+- Flag if scores show a monotonically increasing trend across 4 or more attempts
+- Flag if score increases by more than 0.10 between consecutive attempts
+- Flag if attempt_number exceeds 8 in any session window
+
+Risk Level: HIGH
+Recommended Action: BLOCK_IMMEDIATELY after threshold exceeded
+
+Countermeasures:
+- Hard limit on authentication attempts per session (lockout after 5 failed attempts)
+- Score feedback obfuscation (do not return exact scores to client)
+- Progressive delays between failed attempts
+- Anomaly detection on score progression patterns
+
+Standards Reference:
+- NIST IR 7151: Biometric image software evaluation
+- ISO/IEC 19795: Biometric performance testing and reporting
+
+==============================================================
+3. DEEPFAKE INJECTION ATTACK
+==============================================================
+
+Definition:
+A deepfake injection attack uses AI-generated synthetic biometric data — typically a face image
+or video — to spoof a biometric authentication system. Unlike presentation attacks using physical
+artifacts, deepfake attacks inject synthetic media directly into the data pipeline, bypassing
+camera-based liveness detection entirely.
+
+Behavioral Signatures:
+- Perfect or near-perfect similarity score on the very first authentication attempt (score > 0.95)
+- Authentication from an unknown device ID not previously associated with the user
+- Authentication from an unknown or foreign location not in the user's history
+- No prior authentication history for this user-device combination
+- Attempt occurs at an unusual time (outside the user's typical authentication hours)
+- Single attempt with immediate high score (no exploratory attempts)
+
+Detection Thresholds:
+- Flag if score > 0.95 on attempt_number 1 from an unknown device
+- Flag if device_id has never been seen before AND location is unknown AND score > 0.90
+- Flag if user has no prior history AND score is perfect on first attempt
+
+Risk Level: CRITICAL
+Recommended Action: BLOCK_IMMEDIATELY with mandatory human review
+
+Countermeasures:
+- Digital signature verification of biometric data stream
+- Camera attestation and trusted hardware requirements
+- Injection point monitoring in the biometric pipeline
+- Adversarial example detection on input samples
+
+Standards Reference:
+- NIST FRVT (Face Recognition Vendor Testing) deepfake resilience tests
+- ISO/IEC 30107-1: Biometric presentation attack detection framework
+
+==============================================================
+4. PRESENTATION ATTACK (SPOOFING)
+==============================================================
+
+Definition:
+A presentation attack involves presenting a physical artifact to a biometric sensor to spoof
+the system. Common artifacts include printed photographs for face recognition, gelatin fingerprint
+molds, high-resolution iris prints, or silicone masks. These attacks target the sensor directly
+rather than the software pipeline.
+
+Behavioral Signatures:
+- Multiple failed attempts followed by an attempt with a suspiciously high score
+- Score pattern suggesting trial and error with physical artifacts
+- Scores fluctuating widely across attempts (artifact positioning varies)
+- Attempt_number is high (attacker trying multiple artifact variations)
+- Score never quite reaches legitimate user baseline but exceeds threshold
+- Device is known but scores are inconsistent with historical pattern
+
+Detection Thresholds:
+- Flag if score variance across attempts is unusually high (variance > 0.05) with high attempt count
+- Flag if score pattern shows multiple failures (score < 0.5) followed by sudden success (score > 0.85)
+- Flag if attempt_number exceeds 5 with inconsistent scores
+
+Risk Level: HIGH
+Recommended Action: LOCK_PENDING_REVIEW
+
+Countermeasures:
+- Liveness detection hardware (3D depth sensors, infrared)
+- Texture analysis to detect printed or artificial surfaces
+- Challenge-response requiring voluntary movements
+- Multi-modal biometric fusion
+
+Standards Reference:
+- ISO/IEC 30107-3: PAD metrics and testing
+- NIST SP 800-76-2: Biometric specifications
+
+==============================================================
+5. ACCOUNT COMPROMISE / CREDENTIAL THEFT
+==============================================================
+
+Definition:
+Account compromise in biometric systems occurs when an adversary gains access to a user's
+stored biometric template or authentication token and uses it from a different device or location.
+This differs from replay attacks in that the adversary has persistent access to the stolen credential.
+
+Behavioral Signatures:
+- Known user suddenly authenticating from a completely unknown device
+- Authentication from a geographically distant or foreign location not in user history
+- Unusual authentication time (e.g., 3am for a user who always authenticates during business hours)
+- Score is within normal range for the user (stolen template produces expected scores)
+- Single attempt with normal score but completely anomalous context
+- User's known devices show no activity while unknown device is active
+
+Detection Thresholds:
+- Flag if device_id is unknown AND location is unknown simultaneously
+- Flag if location is geographically inconsistent with user's history
+- Flag if authentication time is more than 4 standard deviations from user's typical pattern
+
+Risk Level: HIGH
+Recommended Action: LOCK_PENDING_REVIEW with immediate operator alert
+
+Countermeasures:
+- Multi-factor authentication combining biometric with device attestation
+- Continuous authentication monitoring
+- Geographic impossibility checks (travel speed analysis)
+- User behavioral analytics baseline
+
+Standards Reference:
+- NIST SP 800-63B: Digital identity guidelines
+- ISO/IEC 24745: Biometric information protection
